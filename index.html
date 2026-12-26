@@ -29,7 +29,7 @@ section{padding-block:8px 26px}
 .hd{display:grid;grid-template-columns:1fr auto auto;align-items:stretch}
 .ch{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;text-align:left;padding:11px 4px 11px 12px;min-height:64px}
 .ch>i{width:26px;height:26px;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center;font:800 17px/1 Figtree,system-ui;color:transparent}
-.bars .ch{grid-template-columns:26px 1fr}.bars .ch>i{border-radius:50%}.ch small u b{display:inline-block;font:800 12px/1 Figtree,system-ui;color:#fff;background:var(--c);border-radius:4px;padding:3px 4px;margin-right:3px}
+.bars .ch{grid-template-columns:26px 1fr}.bars .ch{min-height:0;padding-block:10px}.bars .ch>i{border-radius:50%;width:28px;height:28px;background:var(--bar);border:0;color:#fff;font:800 16px/1 Gabarito,system-ui}.bars .on .ch>i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--bar)}#mo{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;font-weight:700;font-size:16px;margin-bottom:10px}.ch small u b{display:inline-block;font:800 12px/1 Figtree,system-ui;color:#fff;background:var(--c);border-radius:4px;padding:3px 4px;margin-right:3px}
 .on .ch>i{background:var(--c);border-color:var(--c);color:#fff}
 .ch b{display:block;font:800 19px/1.1 Gabarito,system-ui}
 .ch small{display:block;font-size:14.5px;font-weight:400;line-height:1.3;color:var(--soft);margin-top:3px}
@@ -37,23 +37,27 @@ section{padding-block:8px 26px}
 .ch em{font:800 20px/1 Gabarito,system-ui;font-style:normal;white-space:nowrap}
 .av{padding:0 12px 0 8px;text-decoration:underline;text-underline-offset:4px;min-width:52px}.xx{width:38px;opacity:.65;font-size:16px;padding:0}
 .bd{padding:2px 14px 12px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 12px}.ph button{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#54305e}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph span{position:absolute;right:5px;bottom:5px;background:#2c1033d9;border-radius:6px;padding:4px 6px;font-size:14px}
+.why{margin:0;padding:9px 14px 12px;font-size:15.5px;line-height:1.35}
+dialog{border:0;padding:0;margin:auto;width:min(100vw,760px);max-width:100vw;background:var(--plum);color:var(--pale)}dialog::backdrop{background:#12041af2}
+.vh{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 4px 16px;font:800 22px/1 Gabarito,system-ui}#vx{width:48px;height:48px;font-size:20px}
+#vb{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0}#vb img{flex:0 0 100%;width:100%;height:min(62vh,560px);object-fit:contain;scroll-snap-align:center;background:#1a0720}#vc{font-size:15px;padding:12px 16px;margin:0}#vc a{display:inline-block;padding-block:3px}
 .go{position:sticky;bottom:10px;z-index:30}.go button{width:100%;min-height:54px;border-radius:14px;background:var(--coral);color:var(--ink);font-size:17px;font-weight:700;padding:10px 16px;box-shadow:0 4px 18px #0008}
 .steps{background:var(--pink);color:var(--ink);padding-block:22px 14px}
 .steps .card{background:#fff;--soft:#5c3a52}.steps cite{color:#5c3a52}.steps h2 i{background:var(--ink);color:#fff}
 .steps p{margin:0 0 12px}
 .mw{position:sticky;top:0;z-index:20;max-width:1100px;margin:0 auto 14px}
-#map{height:min(48vh,460px);min-height:300px;background:#eceae8;font:inherit;z-index:0}
-.pin{position:absolute;white-space:nowrap;background:var(--c);color:#fff;font:700 13px/1 Figtree,system-ui,sans-serif;padding:6px 8px;border-radius:8px;border:2px solid #fff;box-shadow:0 1px 5px #0006;cursor:pointer}
-.pin.t{transform:translate(-50%,calc(-100% - 9px))}.pin.b{transform:translate(-50%,9px)}.pin.l{transform:translate(calc(-100% - 10px),-50%)}.pin.r{transform:translate(10px,-50%)}
-.pin.on{font-size:15px;padding:8px 10px}.pin u{text-decoration:none;font-weight:800;background:#fff;color:var(--c);border-radius:5px;padding:1px 5px;margin-left:5px}
-.lb{position:absolute;transform:translate(-50%,-50%);color:#fff;background:var(--c);font:800 12px/1 Figtree,system-ui;padding:4px 5px;border-radius:4px;box-shadow:0 0 0 1.5px #fff}
+#map{height:min(44vh,440px);min-height:290px;background:#eceae8;font:inherit;z-index:0}
+.pin{position:absolute;white-space:nowrap;background:var(--c);color:#fff;font:700 13px/1 Figtree,system-ui,sans-serif;padding:5px 7px;border-radius:7px;border:1.5px solid #fff;box-shadow:0 1px 4px #0005;pointer-events:none}
+.pin.t{transform:translate(-50%,calc(-100% - var(--g)))}.pin.b{transform:translate(-50%,var(--g))}.pin.l{transform:translate(calc(-100% - var(--g)),-50%)}.pin.r{transform:translate(var(--g),-50%)}
+.pin u{text-decoration:none;font-weight:800;margin-left:6px;opacity:.92}
+.no{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--bar);color:#fff;border:2px solid #fff;font:800 14px/22px Gabarito,system-ui;text-align:center;box-shadow:0 1px 4px #0006;cursor:pointer;transition:transform .15s}
+.no::after{content:'';position:absolute;inset:-9px}.no.dim{opacity:.5}.no.on{transform:scale(1.3)}.no.hi{transform:scale(1.55);opacity:1;box-shadow:0 0 0 5px #ff7354}
+.lb{position:absolute;transform:translate(-50%,-50%);color:#fff;background:var(--c);font:800 11px/1 Figtree,system-ui;padding:3px 4px;border-radius:4px;box-shadow:0 0 0 1.5px #fff}
 .lm{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;font:600 12.5px/1.1 Figtree,system-ui;color:#4a4450;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 .lm.sea{color:#2b6587;font-style:italic}
-#mt{position:absolute;left:10px;bottom:26px;z-index:500;background:#fff;color:#2c1033;border-radius:10px;min-height:40px;padding:8px 12px;box-shadow:0 1px 5px #0006}
-.tile{background:var(--bar);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}
-.tile b{font:800 21px/1.1 Gabarito,system-ui}.tile p{margin:4px 0 0;font-size:15.5px;line-height:1.35}
-.trip{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;border-left:6px solid var(--red)}
-.trip h3{font-size:20px;display:flex;justify-content:space-between;gap:12px;margin-bottom:7px}
+.dt{padding:0 14px 12px}.dt>p{margin:0;font-size:15.5px;line-height:1.35}.trip{border-top:1px solid #2c103326;margin-top:10px;padding-top:10px}
+.trip h3{font-size:18px;display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
 .trip p{margin:0 0 5px;font-size:15.5px;line-height:1.35;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
 .trip p i{font:800 12px/1 Figtree,system-ui;font-style:normal;color:#fff;background:var(--c);border-radius:4px;padding:4px 5px;min-width:26px;text-align:center}
 .off{font-size:15px}.off button{text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:40px}
@@ -80,10 +84,10 @@ footer{font-size:14px;color:#e3c3d6;padding-bottom:36px}
 .leaflet-control-attribution{font-size:10.5px;color:#333}
 </style></head><body>
 <header class="w"><h1>Nouvel An à Barcelone</h1></header>
-<section class="w" id="s1"><h2><i>1</i>Les boîtes</h2><p>Cochez celles à afficher sur la carte.</p><div id="lc"></div><div class="go" id="go"><button></button></div></section>
-<div class="steps" id="s2" hidden><div class="w"><h2><i>2</i>Le bar</h2><p>Touchez un bar pour voir le trajet.</p></div>
-<div class="mw"><div id="map"></div><button id="mt"></button></div>
-<div class="w"><div id="res" aria-live="polite"></div><div id="lb" class="bars"></div><p class="off" id="off"></p></div></div>
+<section class="w" id="s1"><h2><i>1</i>Les boîtes</h2><p>Classées par ambiance, sans regarder le prix : public de 20 ans, tubes, rap et reggaeton, vraie fête du Nouvel An.</p><p>Touchez une photo pour l’agrandir. Cochez les boîtes à garder.</p><div id="lc"></div><div class="go" id="go"><button></button></div></section>
+<div class="steps" id="s2" hidden><div class="w"><h2><i>2</i>Le bar</h2><p id="hb"></p></div>
+<div class="mw"><div id="map"></div></div>
+<div class="w"><div id="lb" class="bars"></div><button id="mo"></button><p class="off" id="off"></p></div></div>
 <section class="w" id="s3" hidden style="padding-top:22px"><h2><i>3</i>Le prix de la soirée</h2><div id="cost"></div></section>
 <main class="w">
 <details class="sec" id="s-non"><summary><span><h2>Les boîtes enlevées</h2><small>22 boîtes, et pourquoi</small></span></summary><div class="in">
@@ -104,6 +108,7 @@ footer{font-size:14px;color:#e3c3d6;padding-bottom:36px}
 <li><b>Feu d’artifice :</b> le seul officiel est <a href="https://barcelonasecreta.com/espectaculo-fin-de-ano-barcelona-maria-cristina/">à Montjuïc</a>, gratuit, de 23 h 50 à 0 h 10. Il n’y en a pas d’officiel sur la plage.</li></ul></div></details>
 </main>
 <footer class="w">Les temps en métro (≈) sont estimés, avec environ 5 min d’attente. Prix et horaires relevés le 26 décembre 2026, à revérifier avant de payer. Les avis cités parlent de soirées normales, pas d’un 31 décembre.</footer>
+<dialog id="vw"><div class="vh"><b id="vt"></b><button id="vx" aria-label="Fermer les photos">✕</button></div><div id="vb"></div><p id="vc"></p></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin=""></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin=""></script>
@@ -124,12 +129,12 @@ q:[[4,'mai 2024','On a adoré l’ambiance pour un verre rapide. […] Bons prix
 q:[[5,'novembre 2026','Une adresse mythique de Barcelone, et ridiculement amusante. […] Venez pour le spectacle.'],[5,'juillet 2025','Le choix de shots est incroyable, et le prix est super aussi. […] Du feu, de la chantilly, du chocolat.']],s:'Le mieux noté, mais petit, et il ouvre tard, vers 22 h 30. Ouverture le 31 à vérifier.'}
 ];
 const CD=[
-{n:'Razzmatazz',p:'65 €',z:'Poblenou, minuit compris',f:'Dès 22 h 30, minuit compris, avec raisins, cava et deux verres.',r:'4,2',k:'23 843',d:[1615,761,2083,5981,13403],u:w+'82378',o:'https://www.salarazzmatazz.com/en/agenda/31-12-2026-new-years-eve-razz-311226-main-room/',
+{n:'Razzmatazz',p:'65 €',z:'Poblenou, minuit compris',f:'Dès 22 h 30, minuit compris, avec raisins, cava, deux verres, un t-shirt et un sac de fête. Après minuit, cinq salles : tubes, reggaeton, rap, afro, house.',r:'4,2',k:'23 843',d:[1615,761,2083,5981,13403],u:w+'82378',o:'https://www.salarazzmatazz.com/en/agenda/31-12-2026-new-years-eve-razz-311226-main-room/',
 q:[[5,'novembre 2026','Il y avait du monde, mais encore plein de place pour danser, et zéro attente au bar.'],[5,'septembre 2026','Cinq salles, chacune avec sa musique. […] La principale passait surtout des tubes en anglais.'],[4,'juin 2026','Volume absurde dans la grande salle. […] Personnel pas très aimable, mais entrée rapide.']],x:'Sur <a href="https://www.tripadvisor.com/Attraction_Review-g187497-d244953-Reviews-Razzmatazz-Barcelona_Catalonia.html">Tripadvisor</a>, des gens disent y avoir été drogués.',s:'La plus sûre de plaire, mais loin de la plage.'},
 {n:'Opium',p:'77 €',g:'Opium Barcelona',z:'sur la plage',f:'De 0 h 30 à 6 h, aucun verre compris. Une bière coûtait 12 € en juillet.',r:'3,5',k:'8 867',d:[1901,543,1055,1856,3512],u:w+'379141/opium-barcelona-restaurant-and-club',
 q:[[4,'septembre 2026','J’ai passé une super soirée. […] Quand on m’a volé mon téléphone, le personnel m’a beaucoup aidé.'],[3,'juillet 2026','L’ambiance, la lumière et le son sont impressionnants. Après 1 h, c’est bondé, et on ne peut plus bouger sur la piste.'],[1,'septembre 2026','Mes amis se sont fait voler leurs téléphones. […] Personne ne voulait vraiment nous aider.']],s:'Belle et connue. Les vols de téléphones reviennent souvent, et les baskets peuvent être refusées.'},
 {n:'KU',p:'44 €',g:'KU Barcelona',z:'sur la plage',f:'L’ancien Pacha. De 23 h à 7 h, il faut entrer avant 2 h 30.',r:'3,2',k:'9 162',d:[2615,663,1186,1765,2933],u:w+'355471/ku-barcelona',x:'Beaucoup datent de Pacha.',
-q:[[4,'juillet 2026','L’énergie était super. […] Le mieux, c’est l’accès direct à la plage. […] 10 € même pour un Coca.'],[2,'juillet 2026','Ils n’ont passé que de la pop pour ados. […] J’imagine que c’est pour les jeunes.'],[1,'août 2026','Les videurs étaient malpolis et irrespectueux.']],o:fv+'ku-barcelona/events/78KX',s:'Directement sur la plage, mais mal notée. Les baskets peuvent être refusées. Verre compris le 31 : à vérifier.'},
+q:[[4,'juillet 2026','L’énergie était super. […] Le mieux, c’est l’accès direct à la plage. […] 10 € même pour un Coca.'],[2,'juillet 2026','Ils n’ont passé que de la pop pour ados. […] J’imagine que c’est pour les jeunes.'],[1,'août 2026','Les videurs étaient malpolis et irrespectueux.']],o:fv+'ku-barcelona/events/78KX',s:'Directement sur la plage, mais mal notée. Sur <a href="https://www.tripadvisor.com/Attraction_Review-g187497-d6954535-Reviews-Ku_Barcelona-Barcelona_Catalonia.html">Tripadvisor</a>, plusieurs clients racontent en 2026 des coups donnés par les videurs. Les baskets peuvent être refusées. Verre compris le 31 : à vérifier.'},
 {n:'Jamboree',p:'dès 50 €',z:'vieille ville, rap et R&amp;B',f:'Dès 23 h. D’habitude, rap et R&amp;B, avec une salle de tubes.',r:'4,2',k:'5 356',d:[377,162,451,1242,3124],u:w+'400608/jamboree',x:'Ça compte aussi ses concerts de jazz.',
 q:[[5,'février 2026','Les gens dansaient vraiment ! […] Surtout du rap américain, puis de l’afro. […] Bien mieux qu’Opium !'],[5,'septembre 2026','La meilleure boîte de Barcelone, facile. […] Il y a beaucoup plus d’hommes que de femmes.'],[1,'août 2026','On s’est fait arnaquer à l’entrée. […] Ils nous ont fait payer beaucoup trop.']],s:'La meilleure pour le rap. Verre compris le 31 : à vérifier.'},
 {n:'Otto Zutz',p:'27 €',z:'Gràcia, tubes et reggaeton',f:'De 1 h à 6 h. Tubes, reggaeton et R&amp;B, sur trois pistes.',r:'3,3',k:'4 906',u:'https://www.discotecas.one/provincia-barcelona/ciudad-barcelona/otto-zutz-barcelona',
@@ -139,60 +144,79 @@ q:[[4,'avril 2025','Beaucoup de reggaeton et de latino ! […] Un endroit cool 
 ];
 // id, nom affiché, nom sur la carte, entrée le 31 (null = pas trouvée), un verre, ce qu'il y a le 31
 const B=[['Ovella Marina','Ovella Negra (Poblenou)','Ovella Poblenou',null,'Bière : environ 3 €, d’après de vieux avis.','Ouverture le 31 à vérifier.'],['Belushis','Belushi’s','Belushi’s',0,'Pinte : 4 € avec l’offre étudiante.','Minuit avec les raisins.'],['George Payne','George Payne','George Payne',2,'5 shots de tequila : 12 €.','Minuit avec les raisins.'],['Ovella Ramblas','Ovella Negra (Rambla)','Ovella Rambla',null,'Bière : environ 3 €, d’après de vieux avis.','Ouverture le 31 à vérifier.'],['Espit Aribau','Espit Chupitos','Espit',null,'Shot : 2 à 4 €.','Ouverture le 31 à vérifier.'],['Plaça del Sol','Plaça del Sol','Plaça del Sol',0,'','Bars ouverts à vérifier.']].map(([k,n,sh,px,dr,t],i)=>({k,n,sh,px,dr,t,c:BD[i]}));
-const C=[['Razzmatazz','Razzmatazz','Razzmatazz',65,'Dès 22 h 30, minuit à l’intérieur',0],['Jamboree','Jamboree','Jamboree',50,'Dès 23 h',3],['Fira Villarroel','La Fira','La Fira',30,'Dès 0 h 45',5],['Opium','Opium','Opium',77,'Dès 0 h 30',1],['Otto Zutz','Otto Zutz','Otto Zutz',27,'Dès 1 h',4],['KU','KU (ex-Pacha)','KU',44,'De 23 h à 2 h 30',2]].map(([k,n,sh,px,t,i])=>({k,n,sh,px,t,c:CD[i],club:1}));
+const C=[['Razzmatazz','Razzmatazz','Razzmatazz',65,'Dès 22 h 30, minuit à l’intérieur',0],['Jamboree','Jamboree','Jamboree',50,'Dès 23 h',3],['Opium','Opium','Opium',77,'Dès 0 h 30',1],['Otto Zutz','Otto Zutz','Otto Zutz',27,'Dès 1 h',4],['Fira Villarroel','La Fira','La Fira',30,'Dès 0 h 45',5],['KU','KU (ex-Pacha)','KU',44,'De 23 h à 2 h 30',2]].map(([k,n,sh,px,t,i])=>({k,n,sh,px,t,c:CD[i],club:1}));
 const all=[...B,...C],get=k=>all.find(q=>q.k==k),FIX=73;
-let sel=new Set(),b=null,no=new Set(),open=new Set(),lines=true,map,net,layer,names,tags=[];
+let sel=new Set(),b=null,no=new Set(),open=new Set(),more=false,map,net,layer,names,tags=[],nums=[];
 try{const s=JSON.parse(localStorage.getItem('choix')||'{}');sel=new Set((s.c||[]).filter(get));no=new Set((s.x||[]).filter(get));if(get(s.b)&&!no.has(s.b))b=s.b}catch{}
+// photos : [images, crédit, page d'où elles viennent] ; WHY : la raison du classement ; PUB : qui y va
+const rz=n=>'https://cdn.salarazzmatazz.com/web01/image-'+n+'-600.webp',jb='https://jamboreejazz.com/wp-content/uploads/2025/11/',op='https://opiumbarcelona.com/wp-content/uploads/',ku='https://framerusercontent.com/images/',oz=n=>'https://static.wixstatic.com/media/'+n+'~mv2.jpg/v1/fit/w_700,h_700,q_80/a.jpg',xc=n=>'https://images.xceed.me/clubs/'+n+'.jpg?w=699&h=699&q=85&fm=auto';
+const PH={'Razzmatazz':[[rz('16ad54c569688fc23e83adc56d10cec415e6fe58-1800x1200-jpg'),rz('00ce168b5b5f1df890284a926b1375ea8aa9a1fa-3750x2500-webp'),rz('5e823998c93ba6aaa3dbba2120401e98ebbb22bd-1800x1200-jpg'),rz('f2b19f96c8dddb62944784757365aac69fc32f5b-1500x1072-webp')],'Razzmatazz','https://www.salarazzmatazz.com/en/clubs/mandanga/','Soirées de tubes en semaine.'],
+'Jamboree':[[jb+'IMG_0673-768x512.webp',xc('covers/jamboree-dance-club-club-barcelona-xceed-0aca'),jb+'Jamboree-Night-2-768x512.webp',jb+'jamboree-jazz-disco-768x512.webp'],'Jamboree et Xceed','https://jamboreejazz.com/disco/',''],
+'Opium':[[op+'2024/09/Hero-calendar-image-768x512.jpg',xc('gallery/opium-barcelona-club-barcelona-xceed-1-abad'),xc('gallery/opium-barcelona-club-barcelona-xceed-1-2a67'),op+'2024/01/Terraza-Opium-Home-768x441.jpg'],'Opium et Xceed','https://opiumbarcelona.com/',''],
+'Otto Zutz':[[oz('2deedf_6dd3291f39a348f9ad5881e57ba53678'),oz('373de0_11b92a6c543f4978b007f962c43a934a'),oz('2deedf_ce36b3598d9e488c94089969bcf5daa3'),oz('2deedf_908cdf461af74f76b7e351a4439af35c')],'Otto Zutz','https://www.ottozutz.com/',''],
+'Fira Villarroel':[[xc('gallery/la-fira-villarroel-club-barcelona-xceed-5'),xc('covers/la-fira-villarroel-club-barcelona-xceed-a7d6'),'https://www.lafiravillarroel.com/assets/sala-inferior.jpg'],'Xceed et La Fira','https://www.lafiravillarroel.com/','La salle vide est la plus récente.'],
+'KU':[[ku+'2dJdpgxANgFzSPkPXlB0v6wkU.jpg?scale-down-to=1024',ku+'gxF9lH2FL9zNZBtGE8AL42ocq4.jpg?scale-down-to=512',xc('covers/pacha-barcelona-club-barcelona-xceed-ef6b')],'KU et Xceed','https://www.kubarcelona.com/','La dernière date de Pacha.']};
+const WHY={'Razzmatazz':'Vraie fête du Nouvel An, avec minuit sur place et cinq salles. Public étudiant, dans la vingtaine.','Jamboree':'Petite cave à rap et R&amp;B, où les gens dansent vraiment. Public jeune, mais plus d’hommes que de femmes.','Opium':'Grand show au bord de la plage. Étudiants et touristes, et on ne bouge plus après 1 h.','Otto Zutz':'Trois salles : reggaeton, hip-hop et tubes. Public jeune et bien habillé, avis moyens.','Fira Villarroel':'Très jeune, 18 à 23 ans, et surtout du reggaeton. Un avis parle de videurs violents.','KU':'Très jeune, 20 ans ou moins. Plusieurs avis de 2026 parlent de videurs violents.'};
+const AP='https://apartostudent.com/blog/best-clubs-in-barcelona-for-students',PUB={'Razzmatazz':`Un <a href="${w}82378">avis de septembre 2026</a> dit que la plupart ont la vingtaine. Un <a href="${AP}">guide</a> parle d’ambiance étudiante.`,'Jamboree':`Des étudiants, d’après un <a href="${AP}">guide</a>. Pas d’âge précis trouvé.`,'Opium':`Étudiants et vacanciers, d’après un <a href="${AP}">guide</a>.`,'Otto Zutz':'Jeune et bien habillé, d’après <a href="https://www.timeout.com/barcelona/music-and-nightlife/otto-zutz">Time Out</a>.','Fira Villarroel':`18 à 23 ans, d’après un <a href="${w}1938833/la-fira-villarroel-barcelona">avis de 2022</a>.`,'KU':`Autour de 20 ans ou moins, d’après un <a href="${w}355471/ku-barcelona">avis de septembre 2026</a>.`};
+const strip={};C.forEach(q=>{const[p,cr]=PH[q.k],d=document.createElement('div');d.className='ph';d.innerHTML=p.slice(0,3).map((u,i)=>`<button data-v="${q.k}" data-i="${i}" aria-label="Photo ${i+1} de ${q.n}"><img src="${u}" alt="Ambiance à ${q.n}" loading="lazy" referrerpolicy="no-referrer">${i==2&&p.length>3?`<span>+${p.length-3}</span>`:''}</button>`).join('');d.querySelectorAll('img').forEach(m=>m.onerror=()=>m.parentElement.remove());strip[q.k]=d});
+const view=(k,i)=>{const[p,cr,u,t]=PH[k],v=$('vw');$('vb').innerHTML=p.map(s=>`<img src="${s}" alt="Ambiance à ${get(k).n}" referrerpolicy="no-referrer" onerror="this.remove()">`).join('');$('vt').textContent=get(k).n;$('vc').innerHTML=`Photos : <a href="${u}">${cr}</a>. ${t} Les boîtes choisissent leurs plus belles.<br><a href="${G(get(k).c.g||get(k).c.n)}">Photos des clients sur Google Maps</a>`;v.showModal();$('vb').scrollLeft=i*$('vb').clientWidth};
 const save=()=>{try{localStorage.setItem('choix',JSON.stringify({c:[...sel],x:[...no],b}))}catch{}};
 const way=(x,y)=>D.p[x+'|'+y],chosen=()=>C.filter(q=>sel.has(q.k)),mins=r=>(r.m?'≈ ':'')+r.t+' min';
 const eur=q=>(q.k=='Jamboree'?'dès ':'')+q.px+' €';
 const de=x=>/^[AEIOUÉ]/.test(x)?'d’'+x:'de '+x,dot=t=>t<=15?'#2f9e5b':t<=30?'#e8b93c':'#d8431f';
+const far=q=>chosen().reduce((a,c)=>a+way(q.k,c.k).t,0),rest=()=>B.filter(q=>!no.has(q.k)).sort((x,y)=>far(x)-far(y)),shown=()=>rest().filter((q,i)=>more||i<3||q.k==b);
+const det=q=>`<div class="dt"><p>${q.dr} ${q.t}</p>${chosen().map(c=>{const r=way(q.k,c.k);return`<div class="trip"><h3><span>Vers ${c.n}</span><span>${mins(r)}</span></h3>${r.m?r.m.map(m=>`<p><i style="--c:${LC[m[1]]}">${m[1]}</i>${`Métro ${de(m[2])} à ${m[3]}`}</p>`).join(''):`<p><i style="--c:${CLUB}">↝</i>À pied</p>`}<p><i style="--c:${CLUB}">Entrée</i>${eur(c)}, ${c.t[0].toLowerCase()+c.t.slice(1)}</p><p><i style="--c:${BUS}">Bus</i>Le matin, ${D.bus[c.k]} jusqu’à la gare</p></div>`}).join('')}</div>`;
 const body=q=>{const c=q.c;if(!c)return`<p>Une place du quartier de Gràcia, avec plusieurs bars autour.</p><p style="margin:0"><a href="${G(q.n)}">La voir sur Google Maps</a></p>`;
 const d=c.d,t=d&&d.reduce((a,b)=>a+b),pc=d&&[d[3]+d[4],d[2],d[0]+d[1]].map(v=>Math.round(v/t*100));
-return`<p>${c.f}</p>${pc?`<div class="note">${pc.map(v=>`<i style="width:${v}%"></i>`).join('')}</div>`:''}<p class="nt">${c.k} avis${pc?` : ${pc[0]} % contents, ${pc[2]} % déçus`:''}. ${c.x||''}</p>
-${c.q.map(([s,m,t])=>`<blockquote><p>« ${t} »</p><cite>${s?s+'/5, ':''}${m}</cite></blockquote>`).join('')}<p class="v">${c.s}</p><p class="nt" style="margin:0"><a href="${G(c.g||c.n)}">Tous les avis sur Google Maps</a> · <a href="${c.u}">Avis cités</a>${c.o?` · <a href="${c.o}">La soirée du 31</a>`:''}</p>`};
-const card=q=>{const on=q.club?sel.has(q.k):b==q.k,o=open.has(q.k),z=q.c?`${q.c.r}/5 · ${q.c.z}`:'Place avec plusieurs bars';
-return`<div class="card${on?' on':''}" style="--c:${q.club?CLUB:BAR}"><div class="hd"><button class="ch" data-k="${q.k}" aria-pressed="${on}"><i>✓</i><span><b>${q.n}</b><small>${z}${q.club?'':`<u>${q.px===null?'Entrée du 31 à vérifier':q.px?`Entrée ${q.px} €`:'Entrée gratuite'}</u>`+chosen().map(c=>{const r=way(q.k,c.k);return`<u><i style="background:${dot(r.t)}"></i>${sel.size>1?c.sh+' : ':''}${mins(r)}${r.m?' '+r.m.map(m=>`<b style="--c:${LC[m[1]]}">${m[1]}</b>`).join('')+(r.m.length>1?'':' direct'):' à pied'}</u>`}).join('')}</small></span>${q.club?`<em>${eur(q)}</em>`:''}</button><button class="av" data-o="${q.k}" aria-expanded="${o}" aria-label="Avis sur ${q.n}">${o?'Fermer':q.c?'Avis':'Infos'}</button>${q.club?'':`<button class="xx" data-x="${q.k}" aria-label="Enlever ${q.n}">✕</button>`}</div>${o?`<div class="bd">${body(q)}</div>`:''}</div>`};
-const far=q=>chosen().reduce((a,c)=>a+way(q.k,c.k).t,0);
+return`<p>${c.f}</p>${q.club?`<p><b>Le public :</b> ${PUB[q.k][0].toLowerCase()+PUB[q.k].slice(1)}</p>`:''}${pc?`<div class="note">${pc.map(v=>`<i style="width:${v}%"></i>`).join('')}</div>`:''}<p class="nt">${c.k} avis${pc?` : ${pc[0]} % contents, ${pc[2]} % déçus`:''}. ${c.x||''}</p>
+${c.q.map(([s,m,t])=>`<blockquote><p>« ${t} »</p><cite>${s?s+'/5, ':''}${m}</cite></blockquote>`).join('')}<p class="v">${c.s}</p><p class="nt" style="margin:0"><a href="${G(c.g||c.n)}">Tous les avis sur Google Maps</a> · <a href="${c.u}">Avis cités</a>${c.o?` · <a href="${c.o}">La soirée du 31</a>`:''}</p>`};
+const card=(q,ix)=>{const on=q.club?sel.has(q.k):b==q.k,o=open.has(q.k),z=q.c?`${q.c.r}/5 · ${q.c.z}`:'Place avec plusieurs bars';
+return`<div class="card${on?' on':''}" style="--c:${q.club?CLUB:BAR}"${q.club?'':` data-bar="${q.k}"`}><div class="hd"><button class="ch" data-k="${q.k}" aria-pressed="${on}"><i>${q.club?'✓':ix+1}</i><span><b>${q.club?C.indexOf(q)+1+'. ':''}${q.n}</b><small>${z}${q.club?'':`<u>${q.px===null?'Entrée du 31 à vérifier':q.px?`Entrée ${q.px} €`:'Entrée gratuite'}</u>`+(on?[]:chosen()).map(c=>{const r=way(q.k,c.k);return`<u><i style="background:${dot(r.t)}"></i>${sel.size>1?c.sh+' : ':''}${mins(r)}${r.m?' '+r.m.map(m=>`<b style="--c:${LC[m[1]]}">${m[1]}</b>`).join('')+(r.m.length>1?'':' direct'):' à pied'}</u>`}).join('')}</small></span>${q.club?`<em>${eur(q)}</em>`:''}</button><button class="av" data-o="${q.k}" aria-expanded="${o}" aria-label="Avis sur ${q.n}">${o?'Fermer':q.c?'Avis':'Infos'}</button>${q.club?'':`<button class="xx" data-x="${q.k}" aria-label="Enlever ${q.n}">✕</button>`}</div>${q.club?`<div data-ph="${q.k}"></div><p class="why">${WHY[q.k]}</p>`:on?det(q):''}${o?`<div class="bd">${body(q)}</div>`:''}</div>`};
 const draw=()=>{const f=document.activeElement?.dataset||{},fk=['k','o'].find(a=>f[a]),ch=chosen(),n=ch.length,bar=b&&get(b);
-$('lc').innerHTML=C.map(card).join('');
+$('lc').innerHTML=C.map(card).join('');document.querySelectorAll('[data-ph]').forEach(e=>e.replaceWith(strip[e.dataset.ph]));
 $('go').hidden=!n;$('go').firstChild.textContent=`Voir ${n>2?`les ${n} boîtes`:ch.map(c=>c.sh).join(' et ')} sur la carte`;
 $('s2').hidden=$('s3').hidden=!n;
-if(n){$('lb').innerHTML=B.filter(q=>!no.has(q.k)).sort((x,y)=>far(x)-far(y)).map(card).join('');
-$('off').innerHTML=no.size?'Enlevés, touchez pour remettre : '+[...no].map(k=>`<button data-r="${k}">${get(k).n}</button>`).join(''):'';
-$('res').innerHTML=bar?`<div class="tile"><b>${bar.n}</b><p>${bar.px===null?'Entrée du 31 à vérifier.':bar.px?`Entrée ${bar.px} €, en espèces.`:'Entrée gratuite.'} ${bar.dr} ${bar.t}</p></div>`+ch.map(c=>{const r=way(b,c.k);return`<div class="trip"><h3><span>${c.n}</span><span>${mins(r)}</span></h3>${r.m?r.m.map(m=>`<p><i style="--c:${LC[m[1]]}">${m[1]}</i>${`Métro ${de(m[2])} à ${m[3]}`}</p>`).join(''):`<p><i style="--c:${CLUB}">↝</i>À pied</p>`}<p><i style="--c:${CLUB}">Entrée</i>${eur(c)}, ${c.t[0].toLowerCase()+c.t.slice(1)}</p><p><i style="--c:${BUS}">Bus</i>Le matin, ${D.bus[c.k]} jusqu’à la gare</p></div>`}).join(''):'';
+if(n){const sh=shown(),hid=rest().length-sh.length;$('lb').innerHTML=sh.map(card).join('');
+$('hb').textContent=(more?'Tous les bars, du plus proche au plus loin.':`Les ${sh.length} bars les plus proches ${n>1?'des boîtes cochées':de(ch[0].sh)}.`)+' Touchez-en un pour le voir sur la carte.';
+$('mo').hidden=!more&&!hid;$('mo').textContent=more?'Garder seulement les plus proches':hid>1?`Voir les ${hid} autres bars`:'Voir l’autre bar';
+$('off').innerHTML=no.size?'Enlevés, touchez pour remettre : '+[...no].map(k=>`<button data-r="${k}">${get(k).n}</button>`).join(''):'';
 const eb=bar&&bar.px||0;
-$('cost').innerHTML=`<p class="lg"><i style="--k:#b094c4"></i>Prix fixes, 73 € : trajet 42 €, repas 10 €, alcool 15 €, métro 6 €<br><i style="--k:var(--coral)"></i>Entrée en boîte${eb?`, plus ${eb} € au ${bar.n}`:''}</p><div class="ax">${[0,50,100,150].map(v=>`<span style="left:${v/1.6}%">${v} €</span>`).join('')}</div><div class="plot">${[0,50,100,150].map(v=>`<s style="left:${v/1.6}%"></s>`).join('')}${[...ch].sort((x,y)=>x.px-y.px).map(c=>`<div class="bar"><p><span>${c.n}</span><span>${c.k=='Jamboree'?'dès ':''}${c.px+eb+FIX} €</span></p><div><i style="width:${FIX/1.6}%">73 €</i><i style="width:${(c.px+eb)/1.6}%">+ ${c.px+eb} €</i></div></div>`).join('')}</div>`;
+$('cost').innerHTML=`<p class="lg"><i style="--k:#b094c4"></i>Prix fixes, 73 € : trajet 42 €, repas 10 €, alcool 15 €, métro 6 €<br><i style="--k:var(--coral)"></i>Entrée en boîte${eb?`, plus ${eb} € au ${bar.n}`:''}</p><div class="ax">${[0,50,100,150].map(v=>`<span style="left:${v/1.6}%">${v} €</span>`).join('')}</div><div class="plot">${[0,50,100,150].map(v=>`<s style="left:${v/1.6}%"></s>`).join('')}${[...ch].sort((x,y)=>x.px-y.px).map(c=>`<div class="bar"><p><span>${c.n}</span><span>${c.k=='Jamboree'?'dès ':''}${c.px+eb+FIX} €</span></p><div><i style="width:${FIX/1.6}%">73 €</i><i style="width:${(c.px+eb)/1.6}%">+ ${c.px+eb} €</i></div></div>`).join('')}</div>`;
 start();if(map)paint(ch,bar)}
 if(fk)document.querySelector(`[data-${fk}="${f[fk]}"]`)?.focus({preventScroll:true})};
-const paint=(ch,bar)=>{map.invalidateSize({animate:false});layer.clearLayers();net.clearLayers();tags=[];let bd=[];const used=new Set(ch.flatMap(c=>bar?(way(b,c.k).m||[]).map(m=>m[1]):[]));
-if(lines)Object.entries(D.lines).forEach(([k,v])=>L.polyline(v,{color:LC[k],weight:9,opacity:used.size&&!used.has(k)?.22:.5,lineCap:'round',interactive:false}).addTo(net));
-if(lines)D.st.forEach(p=>L.circleMarker(p,{radius:2.5,color:'#444',weight:1.2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(net));
-const ln=(p,k,d)=>{L.polyline(p,{color:'#fff',weight:9,opacity:.95,interactive:false}).addTo(layer);L.polyline(p,{color:k,weight:6,dashArray:d,interactive:false}).addTo(layer);bd.push(...p)};
+const paint=(ch,bar)=>{map.invalidateSize({animate:false});layer.clearLayers();net.clearLayers();tags=[];const bd=[],sh=shown(),via=l=>new Set(l.flatMap(q=>ch.flatMap(c=>(way(q.k,c.k).m||[]).map(m=>m[1]))));used=via(bar?[bar]:sh);
+Object.entries(D.lines).forEach(([k,v])=>L.polyline(v,{color:LC[k],weight:used.has(k)?7:4,opacity:used.has(k)?(bar?.35:.5):.18,lineCap:'round',interactive:false}).addTo(net));
+if(used.size)D.st.forEach(p=>L.circleMarker(p,{radius:2,color:'#555',weight:1,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(net));
+sh.forEach(q=>ch.forEach(c=>{const r=way(q.k,c.k);(r.m||[]).forEach(m=>bd.push(...D.legs[m[0]]));r.w.forEach(k=>bd.push(...D.walks[k]))}));
+const ln=(p,k,d)=>{L.polyline(p,{color:'#fff',weight:9,opacity:.95,interactive:false}).addTo(layer);L.polyline(p,{color:k,weight:6,dashArray:d,interactive:false}).addTo(layer)};
 if(bar){ch.forEach(c=>(way(b,c.k).m||[]).forEach(m=>ln(D.legs[m[0]],LC[m[1]])));ch.forEach(c=>way(b,c.k).w.forEach(k=>ln(D.walks[k],CLUB,'1 10')))}
-[...B.filter(q=>!no.has(q.k)),...ch].forEach(q=>{const on=q.club||q==bar,ll=D.c[q.k],col=q.club?CLUB:BAR,nm=on||!bar;if(nm)bd.push(ll);
-L.circleMarker(ll,{radius:on?8:nm?6:6,color:'#fff',weight:2,fillColor:col,fillOpacity:nm?1:.5,opacity:nm?1:.7,interactive:!q.club}).on('click',()=>pick(q.k)).addTo(layer);
-if(nm)tags.push({k:q.club?0:q.k,ll,on,col,txt:q.sh,n:q.club?(bar?way(b,q.k).t+' min':eur(q)):q==bar?(q.px===null?0:q.px?q.px+' €':'Gratuit'):ch.length==1?way(q.k,ch[0].k).t+' min':0})});
-const g=D.c['Gare Nord'];L.circleMarker(g,{radius:5,color:'#fff',weight:2,fillColor:BUS,fillOpacity:1,interactive:false}).addTo(layer);tags.push({ll:g,col:BUS,txt:'Bus'});
-map.fitBounds(bd,{paddingTopLeft:bar?[62,54]:[26,54],paddingBottomRight:bar?[62,62]:[34,60],maxZoom:16.5,animate:false});place()};
-const LM=[['Sagrada Família',41.4036,2.1744],['La Rambla',41.3809,2.1735],['Plage de la Barceloneta',41.3785,2.1935,1],['Pl. Catalunya',41.3870,2.1700],['Vieille ville',41.3833,2.1770],['Parc de la Ciutadella',41.3883,2.1870],['Port',41.3745,2.1815,1],['Gràcia',41.4030,2.1560],['Eixample',41.3925,2.1620],['Poblenou',41.4010,2.2010],['Montjuïc',41.3650,2.1600],['Mer',41.3800,2.2060,1]];
-const place=()=>{if(!map||!names)return;names.clearLayers();const S=map.getSize(),P=tags.map(t=>map.latLngToContainerPoint(t.ll)),dots=P;
-const box=(t,p,s)=>{const w=t.txt.length*(t.on?8.6:7.3)+(t.on?26:20)+(t.n?String(t.n).length*7.5+17:0),h=t.on?35:29,g=t.on?12:10;return s=='t'?[p.x-w/2,p.y-g-h,w,h]:s=='b'?[p.x-w/2,p.y+g,w,h]:s=='l'?[p.x-g-w,p.y-h/2,w,h]:[p.x+g,p.y-h/2,w,h]};
+nums=sh.map((q,i)=>({k:q.k,ll:D.c[q.k],i:i+1,on:q==bar}));nums.forEach(q=>bd.push(q.ll));
+ch.forEach(q=>{const ll=D.c[q.k];bd.push(ll);L.circleMarker(ll,{radius:8,color:'#fff',weight:2,fillColor:CLUB,fillOpacity:1,interactive:false}).addTo(layer);tags.push({ll,g:11,col:CLUB,txt:q.sh,n:bar?way(b,q.k).t+' min':0})});
+if(bar)tags.push({ll:D.c[b],g:19,col:BAR,txt:bar.sh,k:b});
+map.fitBounds(bd,{paddingTopLeft:[44,38],paddingBottomRight:[44,46],maxZoom:16,animate:false});place()};
+let used=new Set();
+const LM=[['Sagrada Família',41.4036,2.1744],['La Rambla',41.3809,2.1735],['Plage de la Barceloneta',41.3785,2.1935,1],['Pl. Catalunya',41.3870,2.1700],['Vieille ville',41.3833,2.1770],['Parc de la Ciutadella',41.3883,2.1870],['Port',41.3745,2.1815,1],['Gràcia',41.4030,2.1560],['Eixample',41.3925,2.1620],['Poblenou',41.4010,2.2010],['Montjuïc',41.3650,2.1600],['Mer',41.3800,2.2060,1]];LM.splice(1,0,['Gare des bus',...D.c['Gare Nord']]);
+const place=()=>{if(!map||!names)return;names.clearLayers();const S=map.getSize(),N=nums.map(q=>map.latLngToContainerPoint(q.ll)),cl=tags.filter(t=>!t.k).map(t=>map.latLngToContainerPoint(t.ll));
+for(let z=0;z<30;z++)N.forEach((p,i)=>[...N,...cl].forEach((q,j)=>{if(i==j)return;let x=p.x-q.x,y=p.y-q.y,d=Math.hypot(x,y),m=j<N.length?28:24;if(d<m){if(d<.5){x=1;y=i-j;d=Math.hypot(x,y)}const k=(m-Math.hypot(p.x-q.x,p.y-q.y))/(j<N.length?2:1)/d;p.x+=x*k;p.y+=y*k}}));
+const P=tags.map(t=>t.k?N[nums.findIndex(q=>q.k==t.k)]:map.latLngToContainerPoint(t.ll)),dots=[...N.map(p=>[p.x-14,p.y-14,28,28]),...cl.map(p=>[p.x-9,p.y-9,18,18])];
+const box=(t,p,s)=>{const w=t.txt.length*7.3+18+(t.n?t.n.length*7.4+6:0),h=27,g=t.g;return s=='t'?[p.x-w/2,p.y-g-h,w,h]:s=='b'?[p.x-w/2,p.y+g,w,h]:s=='l'?[p.x-g-w,p.y-h/2,w,h]:[p.x+g,p.y-h/2,w,h]};
 const ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
-const fixed=[[0,0,52,84],[0,S.y-74,155,54],[0,S.y-20,S.x,20]],sd=['t','b','l','r'],ord=tags.map((_,i)=>i),ch=tags.map(()=>'t');
-const cost=(i,s)=>{const q=box(tags[i],P[i],s);let v=0;ord.forEach(j=>{if(j!=i)v+=ov(q,box(tags[j],P[j],ch[j]))});fixed.forEach(f=>v+=2*ov(q,f));dots.forEach(d=>v+=2.5*ov(q,[d.x-7,d.y-7,14,14]));v+=3*(q[2]*q[3]-ov(q,[2,2,S.x-4,S.y-24]));return v};
+const fixed=[...(tel?[]:[[0,0,52,84]]),[0,S.y-20,S.x,20]],sd=['t','b','l','r'],ord=tags.map((_,i)=>i),ch=tags.map(()=>'t');
+const cost=(i,s)=>{const q=box(tags[i],P[i],s);let v=0;ord.forEach(j=>{if(j!=i)v+=ov(q,box(tags[j],P[j],ch[j]))});fixed.forEach(f=>v+=2*ov(q,f));dots.forEach(d=>v+=2.5*ov(q,d));v+=3*(q[2]*q[3]-ov(q,[2,2,S.x-4,S.y-24]));return v};
 let top=[1e9];for(let z=0;z<24;z++){ord.forEach(i=>ch[i]=z<4?sd[z]:sd[(i*7+z*z*3+(i*z>>1))%4]);
 for(let n=0;n<8;n++)ord.forEach(i=>{let m=cost(i,ch[i]);sd.forEach(s=>{const v=cost(i,s);if(v<m-.5){m=v;ch[i]=s}})});
 const t=ord.reduce((a,i)=>a+cost(i,ch[i]),0);if(t<top[0])top=[t,[...ch]]}if(top[1])ord.forEach(i=>ch[i]=top[1][i]);window.chev=Math.round(top[0]);
 const put=(ll,h,o={})=>L.marker(ll,{interactive:false,...o,icon:L.divIcon({className:'',iconSize:[0,0],html:h})}).addTo(names);
-const busy=[...fixed,...tags.map((t,i)=>box(t,P[i],ch[i])),...P.map(d=>[d.x-9,d.y-9,18,18])],free=q=>q[0]>2&&q[1]>2&&q[0]+q[2]<S.x-2&&q[1]+q[3]<S.y-22&&!busy.some(f=>ov(q,f)>0);
+const busy=[...fixed,...tags.map((t,i)=>box(t,P[i],ch[i])),...dots],free=q=>q[0]>2&&q[1]>2&&q[0]+q[2]<S.x-2&&q[1]+q[3]<S.y-22&&!busy.some(f=>ov(q,f)>0);
 const mark=L0=>L0.forEach(([t,y,x,sea])=>{const c=map.latLngToContainerPoint([y,x]),wd=t.length*6.7+6;for(const[dx,dy]of[[0,0],[0,-15],[0,15],[-28,0],[28,0],[0,-28],[0,28]]){const q=[c.x+dx-wd/2,c.y+dy-8,wd,16];if(free(q)){busy.push(q);put(map.containerPointToLatLng([c.x+dx,c.y+dy]),`<div class="lm${sea?' sea':''}">${t}</div>`,{zIndexOffset:-500});break}}});
 mark(LM.slice(0,5));
-if(lines)Object.entries(D.lines).forEach(([k,v])=>{let best;v.flat().forEach(p=>{const c=map.latLngToContainerPoint(p),q=[c.x-15,c.y-12,30,24];if(!free(q))return;const e=Math.min(c.x,S.x-c.x,c.y,S.y-c.y,60)+Math.min(80,...busy.map(f=>Math.hypot(f[0]+f[2]/2-c.x,f[1]+f[3]/2-c.y)));if(!best||e>best[0])best=[e,p,q]});
+Object.entries(D.lines).filter(([k])=>used.has(k)).forEach(([k,v])=>{let best;v.flat().forEach(p=>{const c=map.latLngToContainerPoint(p),q=[c.x-15,c.y-12,30,24];if(!free(q))return;const e=Math.min(c.x,S.x-c.x,c.y,S.y-c.y,60)+Math.min(80,...busy.map(f=>Math.hypot(f[0]+f[2]/2-c.x,f[1]+f[3]/2-c.y)));if(!best||e>best[0])best=[e,p,q]});
 if(best){busy.push(best[2]);put(best[1],`<div class="lb" style="--c:${LC[k]}">${k}</div>`,{zIndexOffset:-300})}});
 mark(LM.slice(5));
-tags.forEach((t,i)=>{const m=put(t.ll,`<div class="pin ${ch[i]}${t.on?' on':''}" style="--c:${t.col}">${t.txt}${t.n?`<u>${t.n}</u>`:''}</div>`,{interactive:!!t.k,zIndexOffset:t.on?900:0});if(t.k)m.on('click',()=>pick(t.k))})};
-const start=()=>{if(map||!window.L)return;map=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,zoomSnap:.25,doubleClickZoom:false,maxZoom:18}).setView([41.388,2.176],13);map.attributionControl.setPrefix('');
+tags.forEach((t,i)=>put(map.containerPointToLatLng(P[i]),`<div class="pin ${ch[i]}" style="--c:${t.col};--g:${t.g}px">${t.txt}${t.n?`<u>${t.n}</u>`:''}</div>`,{zIndexOffset:t.k?900:300}));
+nums.forEach((q,i)=>put(map.containerPointToLatLng(N[i]),`<div class="no${q.on?' on':b?' dim':''}" data-n="${q.k}">${q.i}</div>`,{interactive:true,zIndexOffset:q.on?950:600}).on('click',()=>pick(q.k,1)))};
+const tel=matchMedia('(pointer:coarse)').matches;
+const start=()=>{if(map||!window.L)return;map=L.map('map',{scrollWheelZoom:false,dragging:!tel,zoomControl:!tel,zoomSnap:.25,doubleClickZoom:false,maxZoom:18}).setView([41.388,2.176],13);map.attributionControl.setPrefix('');
 const old=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const gl=(()=>{try{return!!document.createElement('canvas').getContext('webgl2')}catch{return false}})();
 if(gl&&L.maplibreGL)fetch('https://tiles.openfreemap.org/styles/positron').then(r=>r.json()).then(s=>{
@@ -200,12 +224,14 @@ s.layers=s.layers.filter(l=>!/shield|label_city|label_town|label_village|label_o
 s.layers.forEach(l=>{if(l['source-layer']=='transportation_name')l.minzoom=14.5;if(l.type=='fill'&&l['source-layer']=='water')l.paint={'fill-color':'#b9dcec'};if(l.type=='fill'&&l['source-layer']=='park')l.paint={'fill-color':'#cfe6c4'}});
 L.maplibreGL({style:s,interactive:false,attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);window.net2=1}).catch(old);else old();
 net=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);names=L.layerGroup().addTo(map);map.on('zoomend moveend',place)};
-const top2=()=>{const y=document.querySelector('.mw').parentElement.offsetTop+document.querySelector('#s2 .w').offsetHeight+22;scrollTo({top:y,behavior:'smooth'})};
-const pick=k=>{b=b==k?null:k;save();draw();if(b)top2()};
+const pick=(k,m)=>{const q=`#lb [data-bar="${k}"]`,y=document.querySelector(q)?.getBoundingClientRect().top;b=b==k?null:k;save();draw();const c=document.querySelector(q);if(!c)return;const z=c.getBoundingClientRect().top;if(m){if(b)scrollBy({top:z-document.querySelector('.mw').offsetHeight-12,behavior:'smooth'})}else if(y!=null)scrollBy(0,z-y)};
+const hi=(e,v)=>{const c=e.target.closest?.('[data-bar]');if(c)document.querySelectorAll('.no').forEach(x=>x.classList.toggle('hi',v&&x.dataset.n==c.dataset.bar))};
+addEventListener('pointerover',e=>hi(e,true));addEventListener('pointerout',e=>hi(e,false));
+$('mo').onclick=()=>{more=!more;draw()};
 $('go').onclick=()=>$('s2').scrollIntoView({behavior:'smooth'});
-const mt=()=>{$('mt').textContent=lines?'Cacher le métro':'Montrer le métro'};$('mt').onclick=()=>{lines=!lines;mt();draw()};mt();
-document.addEventListener('click',e=>{const t=e.target.closest('[data-k],[data-o],[data-x],[data-r]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-k],[data-o],[data-x],[data-r]');if(!t)return;const d=t.dataset;if(d.v)return view(d.v,+d.i);
 if(d.k){if(!get(d.k).club)return pick(d.k);sel.has(d.k)?sel.delete(d.k):sel.add(d.k)}else if(d.o)open.has(d.o)?open.delete(d.o):open.add(d.o);else if(d.x){no.add(d.x);if(b==d.x)b=null}else no.delete(d.r);save();draw()});
 addEventListener('resize',()=>{if(map&&sel.size)paint(chosen(),b&&get(b))});
+$('vx').onclick=()=>$('vw').close();$('vw').onclick=e=>{if(e.target==$('vw'))$('vw').close()};
 draw();
 </script></body></html>
