@@ -39,6 +39,12 @@ button{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 .off{margin:4px 0 0!important;font-size:15px}.off button{text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:40px}
 .again{background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;min-height:46px;margin-top:12px}
 .lk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px!important;font-size:15.5px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.pr>div{background:var(--c);color:#fff;border-radius:12px;padding:11px 12px}
+.pr>div:only-child{grid-column:1/-1}
+.pr b{display:block;font-size:15px}.pr strong{display:block;font:800 23px/1.1 Gabarito,system-ui,sans-serif;margin:5px 0 7px}
+.pr strong.q{font-size:20px;line-height:1.2}.pr span{display:block;font-size:14px;line-height:1.35}
+.tot{font-size:15.5px;margin:0 0 14px!important}.tot b{font-size:19px}
 .hint{font-weight:600;margin:0 0 4px!important}
 .steps{background:var(--pink);color:var(--ink);padding-block:16px 18px}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -116,7 +122,7 @@ q:[[5,'octobre 2025','Toujours plein et très bruyant, mais c’est exactement c
 q:[[5,'novembre 2026','Super prix, bonne musique. […] Petit bémol : un des agents de sécurité était un peu trop tendu.'],[5,'novembre 2026','Super pub, juste à côté de l’auberge. […] Très plein, un jeudi soir.'],[4,'février 2026','Le bar était calme à notre arrivée, en milieu de journée. […] Bière à prix moyen.']],s:'Le plus sûr pour minuit : fête gratuite le 31, avec les raisins.'},
 {n:'Ovella Negra (Rambla)',z:'taverne de la vieille ville',g:'La Ovella Negra Ramblas',f:'La petite sœur de l’autre, à côté de La Rambla. Billard, sangria, pop-corn.',r:'4,2',k:'6 868',d:[266,207,879,2080,3436],u:w+'82384',
 q:[[4,'mai 2024','On a adoré l’ambiance pour un verre rapide. […] Bons prix, une vieille taverne qui vaut le détour.'],[4,'septembre 2022','Bière pas chère. […] Très bien pour traîner avec des amis. […] Ça peut devenir le bazar la nuit.']],s:'Bien avant Jamboree. Ouverture le 31 à vérifier.'},
-{n:'Espit Chupitos',z:'Eixample, bar à shots',g:'Espit Chupitos Aribau',f:'Bar à shots, environ 2 € l’un, certains flambés devant vous.',r:'4,4',k:'1 098',d:[32,26,98,242,700],u:w+'3804305/espit-chupitos',
+{n:'Espit Chupitos',z:'Eixample, bar à shots',g:'Espit Chupitos Aribau',f:'Bar à shots, 2 à 4 € l’un, certains flambés devant vous.',r:'4,4',k:'1 098',d:[32,26,98,242,700],u:w+'3804305/espit-chupitos',
 q:[[5,'novembre 2026','Une adresse mythique de Barcelone, et ridiculement amusante. […] Venez pour le spectacle.'],[5,'juillet 2025','Le choix de shots est incroyable, et le prix est super aussi. […] Du feu, de la chantilly, du chocolat.']],s:'Le mieux noté, mais petit, et il ouvre tard, vers 22 h 30. Ouverture le 31 à vérifier.'}
 ].map(card).join('');
 $('clubs').innerHTML=[
@@ -137,8 +143,13 @@ q:[[4,'avril 2025','Beaucoup de reggaeton et de latino ! […] Un endroit cool 
 $('cost').innerHTML=[['Otto Zutz',27],['La Fira',30],['KU',44],['Jamboree',50],['Razzmatazz',65],['Opium',77]].map(([n,e])=>`<div class="bar"><p><span>${n}</span><span>${e+73} €</span></p><div><i style="width:${e/1.5}%"></i><i style="width:${73/1.5}%"></i></div></div>`).join('')+'<p class="nt">En orange, l’entrée. Le reste fait 73 € : trajet 42 €, repas 10 €, alcool 15 €, deux métros 6 €. Razzmatazz comprend déjà deux verres.</p>';
 
 // lieux : id, nom, nom court, côté de l'étiquette, infos
-const B=[['Ovella Marina','Ovella Negra (Poblenou)','Ovella Poblenou','b','4,2/5, taverne géante','ouverture le 31 à vérifier',0],['Belushis','Belushi’s','Belushi’s','l','4,3/5, fête gratuite le 31','minuit avec les raisins, entrée gratuite',1],['George Payne','George Payne','George Payne','r','karaoké, 2 € le 31','minuit avec les raisins, 2 € l’entrée'],['Ovella Ramblas','Ovella Negra (Rambla)','Ovella Rambla','r','4,2/5, vieille taverne','ouverture le 31 à vérifier',2],['Espit Aribau','Espit Chupitos','Espit','t','4,4/5, bar à shots','ouverture le 31 à vérifier',3],['Plaça del Sol','Plaça del Sol','Plaça del Sol','r','place avec des bars','bars ouverts à vérifier']];
+const B=[['Ovella Marina','Ovella Negra (Poblenou)','Ovella Poblenou','b','4,2/5, taverne géante','ouverture le 31 à vérifier',0],['Belushis','Belushi’s','Belushi’s','l','4,3/5','minuit avec les raisins',1],['George Payne','George Payne','George Payne','r','karaoké','minuit avec les raisins'],['Ovella Ramblas','Ovella Negra (Rambla)','Ovella Rambla','r','4,2/5, vieille taverne','ouverture le 31 à vérifier',2],['Espit Aribau','Espit Chupitos','Espit','t','4,4/5, bar à shots','ouverture le 31 à vérifier',3],['Plaça del Sol','Plaça del Sol','Plaça del Sol','r','place avec des bars','bars ouverts à vérifier']];
 const C=[['Razzmatazz','Razzmatazz','Razzmatazz','t','4,2/5','dès 22 h 30, minuit à l’intérieur',0,65],['Opium','Opium','Opium','b','3,5/5','dès 0 h 30',1,77],['KU','KU (ex-Pacha)','KU','t','3,2/5','à partir de 23 h, avant 2 h 30',2,44],['Jamboree','Jamboree','Jamboree','b','4,2/5','dès 23 h',3,50],['Otto Zutz','Otto Zutz','Otto Zutz','t','3,3/5','dès 1 h',4,27],['Fira Villarroel','La Fira','La Fira','b','3,6/5','dès 0 h 45',5,30]];
+// prix : entrée le 31 (null = pas trouvée), ce qu'on sait d'un verre
+const PX={'Ovella Marina':[null,'Bière : environ 3 €, d’après de vieux avis'],'Belushis':[0,'Pinte : 4 € avec l’offre étudiante du bar'],'George Payne':[2,'5 shots de tequila : 12 €'],'Ovella Ramblas':[null,'Bière : environ 3 €, d’après de vieux avis'],'Espit Aribau':[null,'Shot : 2 à 4 €'],'Plaça del Sol':[0,'Une place, chaque bar a ses prix'],
+'Razzmatazz':[65,'2 verres et cava compris'],'Opium':[77,'Aucun verre compris. Bière : 12 €'],'KU':[44,'Verre compris : à vérifier. Coca : 10 €'],'Jamboree':[50,'Prix de départ. Verre compris : à vérifier'],'Otto Zutz':[27,'Verre compris : à vérifier'],'Fira Villarroel':[30,'Verre compris : à vérifier']};
+const ent=k=>PX[k][0]===null?null:PX[k][0]===0?'Gratuit':(k=='Jamboree'?'dès ':'')+PX[k][0]+' €';
+const tile=k=>`<div style="--c:${isB(k)?BAR:CLUB}"><b>${get(k)[1]}</b>${ent(k)?`<strong>${PX[k][0]?'Entrée '+ent(k):'Entrée gratuite'}</strong>`:'<strong>Entrée ?</strong><span>Prix du 31 à vérifier</span>'}<span>${PX[k][1]}</span></div>`;
 const LC={L1:'#d3202f',L2:'#8d2f8a',L3:'#1f9a3c',L4:'#d18f00',L5:'#0069b4'};
 let b=null,c=null,no=new Set(),map,layer,metro;
 try{no=new Set(JSON.parse(localStorage.getItem('enleves')||'[]'))}catch{}
@@ -146,16 +157,16 @@ const way=(x,y)=>D.p[x+'|'+y],isB=k=>B.some(q=>q[0]==k),get=k=>[...B,...C].find(
 const mode=r=>r.m?(r.m.length>1?'métro, 1 changement':`métro ${r.m[0][1]} direct`):'à pied';
 const mins=r=>(r.m?'≈ ':'')+r.t+' min';
 const link=k=>b&&!isB(k)?way(b,k):c&&isB(k)?way(k,c):null;
-const pick=k=>{if(isB(k))b=b==k?null:k;else c=c==k?null:k;draw();if(b&&c)up()};
+const pick=k=>{if(isB(k))b=b==k?null:k;else c=c==k?null:k;draw();up()};
 const up=()=>{const y=$('pick').offsetTop;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})};
 const drop=k=>{no.add(k);if(b==k)b=null;if(c==k)c=null;save();draw()};
 const save=()=>{try{localStorage.setItem('enleves',JSON.stringify([...no]))}catch{}};
 const rows=(L,sel,col)=>L.filter(q=>!no.has(q[0])).sort((x,y)=>{const m=link(x[0]),n=link(y[0]);return m&&n&&!(b&&c)?m.t-n.t:0}).map(q=>{const r=link(q[0]);
-return`<div class="row${q[0]==sel?' on':''}" style="--c:${col}"><button data-k="${q[0]}" aria-pressed="${q[0]==sel}"><b>${q[1]}</b><small>${r?`<i style="background:${r.t<=15?'#2f9e5b':r.t<=30?'#e8b93c':'#d8431f'}"></i><strong>${mins(r)}</strong><br>${mode(r)}<br>${q[7]?q[7]+' €, ':''}${q[4].split(',').slice(0,q[4].includes('/5')?2:1).join(',')}`:(q[7]?q[7]+' €, ':'')+q[4]}</small></button><button class="x" data-x="${q[0]}" aria-label="Enlever ${q[1]}">✕</button></div>`}).join('');
+return`<div class="row${q[0]==sel?' on':''}" style="--c:${col}"><button data-k="${q[0]}" aria-pressed="${q[0]==sel}"><b>${q[1]}</b><small><strong>${ent(q[0])?(PX[q[0]][0]?'Entrée '+ent(q[0]):'Entrée gratuite'):'Entrée à vérifier'}</strong><br>${q[4]}${r?`<br><i style="background:${r.t<=15?'#2f9e5b':r.t<=30?'#e8b93c':'#d8431f'}"></i>${mins(r)}, ${mode(r)}`:''}</small></button><button class="x" data-x="${q[0]}" aria-label="Enlever ${q[1]}">✕</button></div>`}).join('');
 const see=q=>q[6]===undefined?`<a href="${G(q[1])}">Avis sur ${q[1]}</a>`:`<a href="#" data-a="${isB(q[0])?'bars':'clubs'},${q[6]}">Avis sur ${q[1]}</a>`;
 let tags=[],names;
 const place=()=>{if(!map||!names)return;names.clearLayers();const S=map.getSize(),P=tags.map(t=>map.latLngToContainerPoint(t.ll)),dots=[...B,...C].filter(q=>!no.has(q[0])).map(q=>map.latLngToContainerPoint(D.c[q[0]]));
-const box=(t,p,s)=>{const w=t.txt.length*(t.on?8.6:7.3)+(t.on?28:20)+(t.n?30:0),h=t.on?35:29,g=t.on?12:10;return s=='t'?[p.x-w/2,p.y-g-h,w,h]:s=='b'?[p.x-w/2,p.y+g,w,h]:s=='l'?[p.x-g-w,p.y-h/2,w,h]:[p.x+g,p.y-h/2,w,h]};
+const box=(t,p,s)=>{const w=t.txt.length*(t.on?8.6:7.3)+(t.on?28:20)+(t.n?String(t.n).length*7.5+17:0),h=t.on?35:29,g=t.on?12:10;return s=='t'?[p.x-w/2,p.y-g-h,w,h]:s=='b'?[p.x-w/2,p.y+g,w,h]:s=='l'?[p.x-g-w,p.y-h/2,w,h]:[p.x+g,p.y-h/2,w,h]};
 const ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
 const fixed=[[0,0,52,84],[0,S.y-56,155,56]],sd=['t','b','l','r'],ord=tags.map((_,i)=>i),ch=tags.map(()=>'t');
 const cost=(i,s)=>{const q=box(tags[i],P[i],s);let v=0;ord.forEach(j=>{if(j!=i)v+=ov(q,box(tags[j],P[j],ch[j]))});fixed.forEach(f=>v+=2*ov(q,f));dots.forEach(d=>v+=2.5*ov(q,[d.x-7,d.y-7,14,14]));v+=3*(q[2]*q[3]-ov(q,[2,2,S.x-4,S.y-24]));return v};
@@ -168,15 +179,15 @@ $('lb').innerHTML=rows(B,b,BAR);$('lc').innerHTML=rows(C,c,CLUB);
 $('off').innerHTML=no.size?'Enlevés, touchez pour remettre : '+[...no].map(k=>`<button data-r="${k}">${get(k)[1]}</button>`).join(''):'';
 if(b&&c){const x=get(b),y=get(c),r=way(b,c);
 const li=(n,k,t)=>`<li class="${n?'':'t'}" style="--c:${k}"><i>${n||''}</i><span>${t}</span></li>`;
-$('res').innerHTML=`<ol>${li(1,BAR,`${x[1]} : ${x[5]}`)}${r.m?li(0,CLUB,`Environ ${r.t} min, marche comprise`)+r.m.map(m=>li(0,LC[m[1]],`Métro ${m[1]}, de ${m[2]} à ${m[3]}`)).join(''):li(0,CLUB,`${r.t} min à pied`)}${li(2,CLUB,`${y[1]} : ${y[5]}`)}${li(0,BUS,D.bus[c][0].toUpperCase()+D.bus[c].slice(1))}${li(3,BUS,'Bus de 7 h 20')}</ol><p class="lk"><b>${y[7]+73} € la soirée entière</b>${see(x)}${see(y)}</p><button class="again" id="again">Recommencer</button>`}
-else $('res').innerHTML=`<p class="hint">${b?`Minutes depuis ${get(b)[1]}. Touchez une boîte pour voir le trajet.`:c?`Minutes jusqu’à ${get(c)[1]}. Touchez un bar pour voir le trajet.`:'Touchez un bar ou une boîte, ici ou sur la carte. ✕ enlève un lieu.'}</p>`;
+const eb=PX[b][0];$('res').innerHTML=`<div class="pr">${tile(b)}${tile(c)}</div><p class="tot"><b>${y[7]+73+(eb||0)} € la soirée</b>${eb===null?', plus l’entrée du bar si elle est payante':''}<br>${eb?`Bar ${eb} € + boîte`:'Boîte'} ${y[7]} € + trajet, repas, alcool et métro 73 €</p><ol>${li(1,BAR,`${x[1]} : ${x[5]}`)}${r.m?li(0,CLUB,`Environ ${r.t} min, marche comprise`)+r.m.map(m=>li(0,LC[m[1]],`Métro ${m[1]}, de ${m[2]} à ${m[3]}`)).join(''):li(0,CLUB,`${r.t} min à pied`)}${li(2,CLUB,`${y[1]} : ${y[5]}`)}${li(0,BUS,D.bus[c][0].toUpperCase()+D.bus[c].slice(1))}${li(3,BUS,'Bus de 7 h 20')}</ol><p class="lk">${see(x)}${see(y)}</p><button class="again" id="again">Recommencer</button>`}
+else $('res').innerHTML=`${b||c?`<div class="pr">${tile(b||c)}</div>`:''}<p class="hint">${b?`Minutes depuis ${get(b)[1]}. Touchez une boîte pour voir le trajet.`:c?`Minutes jusqu’à ${get(c)[1]}. Touchez un bar pour voir le trajet.`:'Touchez un bar ou une boîte, ici ou sur la carte. ✕ enlève un lieu.'}</p>`;
 if(!map)return;layer.clearLayers();tags=[];const both=b&&c;let bd=[];
 if(both){const r=way(b,c),ln=(p,k,d)=>{L.polyline(p,{color:'#fff',weight:10,opacity:.95,interactive:false}).addTo(layer);L.polyline(p,{color:k,weight:6,dashArray:d,interactive:false}).addTo(layer);bd.push(...p)};
 (r.m||[]).forEach(m=>ln(D.legs[m[0]],LC[m[1]]));r.w.forEach(k=>ln(D.walks[k],CLUB,'1 10'))}
 [...B,...C].forEach(q=>{const k=q[0];if(no.has(k))return;const ll=D.c[k],on=k==b||k==c,col=isB(k)?BAR:CLUB,r=link(k),name=on||!(b||c)||(!both&&r);
 if(!both||on)bd.push(ll);
 L.circleMarker(ll,{radius:on?8:name?6:5,color:'#fff',weight:2,fillColor:col,fillOpacity:name?1:.45,opacity:name?1:.7}).on('click',()=>pick(k)).addTo(layer);
-if(name)tags.push({k,ll,on,col,txt:q[2],n:r&&!both?r.t:0})});
+if(name)tags.push({k,ll,on,col,txt:q[2],n:on?ent(k):r&&!both?r.t:0})});
 const g=D.c['Gare Nord'];L.circleMarker(g,{radius:5,color:'#fff',weight:2,fillColor:BUS,fillOpacity:1,interactive:false}).addTo(layer);
 if(both||!(b||c))tags.push({ll:g,col:BUS,txt:'Bus'});
 if(bd.length)map.fitBounds(bd,{paddingTopLeft:both?[66,56]:[24,58],paddingBottomRight:both?[66,62]:[30,64],maxZoom:16.5,animate:false});place()};
