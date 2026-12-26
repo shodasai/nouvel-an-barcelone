@@ -25,7 +25,7 @@ h2{font-size:29px;display:flex;align-items:center;gap:11px;margin-bottom:8px}
 h2 i{font:800 18px/34px Gabarito,system-ui;width:34px;height:34px;border-radius:50%;text-align:center;background:var(--coral);color:var(--ink);flex:none}
 section{padding-block:8px 26px}
 .card{background:#3d1b46;border:2px solid transparent;border-radius:14px;margin-bottom:8px;--soft:#e3c3d6}
-.card.on{border-color:var(--c)}
+.card.on{border-color:var(--c)}.card.hi{border-color:#ff7354;box-shadow:0 0 0 2px #ff7354}
 .hd{display:grid;grid-template-columns:1fr auto auto;align-items:stretch}
 .ch{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;text-align:left;padding:11px 4px 11px 12px;min-height:64px}
 .ch>i{width:26px;height:26px;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center;font:800 17px/1 Figtree,system-ui;color:transparent}
@@ -203,7 +203,7 @@ if(n){$('lb').innerHTML=shown().map(card).join('');fill();const hid=left().lengt
 $('off').innerHTML=no.size?'Enlevés, touchez pour remettre : '+[...no].map(k=>`<button data-r="${k}">${get(k).n}</button>`).join(''):'';
 const eb=bar&&bar.px||0;
 $('cost').innerHTML=`<p class="lg"><i style="--k:#b094c4"></i>Prix fixes, 73 € : trajet 42 €, repas 10 €, alcool 15 €, métro 6 €<br><i style="--k:var(--coral)"></i>Entrée en boîte${eb?`, plus ${eb} € au ${bar.n}`:''}</p><div class="ax">${[0,50,100,150].map(v=>`<span style="left:${v/1.6}%">${v} €</span>`).join('')}</div><div class="plot">${[0,50,100,150].map(v=>`<s style="left:${v/1.6}%"></s>`).join('')}${[...ch].sort((x,y)=>x.px-y.px).map(c=>`<div class="bar"><p><span>${c.n}</span><span>${c.k=='Jamboree'?'dès ':''}${c.px+eb+FIX} €</span></p><div><i style="width:${FIX/1.6}%">73 €</i><i style="width:${(c.px+eb)/1.6}%">+ ${c.px+eb} €</i></div></div>`).join('')}</div>`;
-start();if(map)paint(ch,bar)}
+start();if(map)paint(ch,bar);glow()}
 if(fk)document.querySelector(`[data-${fk}="${f[fk]}"]`)?.focus({preventScroll:true})};
 const paint=(ch,bar)=>{map.invalidateSize({animate:false});layer.clearLayers();net.clearLayers();tags=[];const bd=[],sh=shown(),via=l=>new Set(l.flatMap(q=>ch.flatMap(c=>(way(q.k,c.k).m||[]).map(m=>m[1]))));used=via(bar?[bar]:sh);
 Object.entries(D.lines).forEach(([k,v])=>L.polyline(v,{color:LC[k],weight:used.has(k)?7:4,opacity:used.has(k)?(bar?.35:.5):.18,lineCap:'round',interactive:false}).addTo(net));
@@ -235,7 +235,7 @@ Object.entries(D.lines).filter(([k])=>used.has(k)).forEach(([k,v])=>{let best;v.
 if(best){busy.push(best[2]);put(best[1],`<div class="lb" style="--c:${LC[k]}">${k}</div>`,{zIndexOffset:-300})}});
 mark(LM.slice(5));
 tags.forEach((t,i)=>put(map.containerPointToLatLng(P[i]),`<div class="pin ${ch[i]}" style="--c:${t.col};--g:${t.g}px">${t.txt}${t.n?`<u>${t.n}</u>`:''}</div>`,{zIndexOffset:t.k?900:300}));
-nums.forEach((q,i)=>put(map.containerPointToLatLng(N[i]),`<div class="no${q.on?' on':b?' dim':''}" data-n="${q.k}">${q.i}</div>`,{interactive:true,zIndexOffset:q.on?950:600}).on('click',()=>pick(q.k,1)))};
+nums.forEach((q,i)=>put(map.containerPointToLatLng(N[i]),`<div class="no${q.on?' on':b?' dim':''}${q.k==lit?' hi':''}" data-n="${q.k}">${q.i}</div>`,{interactive:true,zIndexOffset:q.on?950:600}).on('click',()=>pick(q.k,1)))};
 const tel=matchMedia('(pointer:coarse)').matches;
 const start=()=>{if(map||!window.L)return;map=L.map('map',{scrollWheelZoom:false,dragging:!tel,zoomControl:!tel,zoomSnap:.25,doubleClickZoom:false,maxZoom:18}).setView([41.388,2.176],13);map.attributionControl.setPrefix('');
 const old=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
@@ -246,13 +246,19 @@ s.layers.forEach(l=>{if(l['source-layer']=='transportation_name')l.minzoom=14.5;
 L.maplibreGL({style:s,interactive:false,attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);window.net2=1}).catch(old);else old();
 net=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);names=L.layerGroup().addTo(map);map.on('zoomend moveend',place)};
 const pick=(k,m)=>{const q=`#lb [data-bar="${k}"]`,y=document.querySelector(q)?.getBoundingClientRect().top;b=b==k?null:k;save();draw();const c=document.querySelector(q);if(!c)return;const z=c.getBoundingClientRect().top;if(m){if(b)scrollBy({top:z-document.querySelector('.mw').offsetHeight-12,behavior:'smooth'})}else if(y!=null)scrollBy(0,z-y)};
-const hi=(e,v)=>{const c=e.target.closest?.('[data-bar]');if(c)document.querySelectorAll('.no').forEach(x=>x.classList.toggle('hi',v&&x.dataset.n==c.dataset.bar))};
-addEventListener('pointerover',e=>hi(e,true));addEventListener('pointerout',e=>hi(e,false));
+// le bar sous le doigt (ou la souris) s'allume sur la carte, aussi pendant qu'on fait défiler la page
+let lit=null,fy=null,due=0,wid=innerWidth;
+const glow=()=>{document.querySelectorAll('.no').forEach(x=>{const o=x.dataset.n==lit,p=x.parentElement;p.dataset.z??=p.style.zIndex;x.classList.toggle('hi',o);p.style.zIndex=o?9999:p.dataset.z});document.querySelectorAll('#lb .card').forEach(x=>x.classList.toggle('hi',x.dataset.bar==lit))};
+const light=k=>{if(k!=lit){lit=k;glow()}};
+const under=()=>{due=0;if(fy===null||$('s2').hidden)return;const m=document.querySelector('.mw').getBoundingClientRect(),y=m.top<fy?Math.max(fy,m.bottom+24):fy,e=document.elementFromPoint(innerWidth/2,y),c=e?.closest('[data-bar]');if(c)light(c.dataset.bar);else if(!e?.closest('#lb'))light(null)};
+const soon=()=>{due=due||requestAnimationFrame(under)};
+['touchstart','touchmove'].forEach(n=>addEventListener(n,e=>{fy=e.touches[0].clientY;soon()},{passive:true}));addEventListener('scroll',soon,{passive:true});
+addEventListener('pointerover',e=>{if(e.pointerType=='mouse'){fy=null;light(e.target.closest?.('[data-bar]')?.dataset.bar||null)}});
 $('mo').onclick=()=>{more=!more;draw()};
 $('go').onclick=()=>$('s2').scrollIntoView({behavior:'smooth'});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-k],[data-o],[data-x],[data-r]');if(!t)return;const d=t.dataset;if(d.v)return view(d.v,+d.i);
 if(d.k){if(!get(d.k).club)return pick(d.k);sel.has(d.k)?sel.delete(d.k):sel.add(d.k)}else if(d.o)open.has(d.o)?open.delete(d.o):open.add(d.o);else if(d.x){no.add(d.x);if(b==d.x)b=null}else no.delete(d.r);save();draw()});
-addEventListener('resize',()=>{if(map&&sel.size)paint(chosen(),b&&get(b))});
+addEventListener('resize',()=>{if(innerWidth==wid)return;wid=innerWidth;if(map&&sel.size)paint(chosen(),b&&get(b))});
 $('vx').onclick=()=>$('vw').close();$('vw').onclick=e=>{if(e.target==$('vw'))$('vw').close()};
 draw();
 </script></body></html>
